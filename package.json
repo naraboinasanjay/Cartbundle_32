@@ -1,0 +1,23 @@
+{
+  "name": "cartbundle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "dev:server": "node src/server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:all": "concurrently -n API,WEB -c blue,magenta \"npm run dev:server\" \"npm run dev:frontend\"",
+    "test": "node --test",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
